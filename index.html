@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drag & Drop Images</title>
+
+  <style>
+    *{
+      box-sizing: border-box;
+    }
+
+    body{
+      font-family: Arial, sans-serif;
+    }
+
+    .container{
+      display:flex;
+      justify-content:center;
+      gap:50px;
+      margin-top:50px;
+    }
+
+    section{
+      width:350px;
+      border:2px solid #000;
+      border-radius:20px;
+      padding:10px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    img{
+      width:100px;
+      height:100px;
+      cursor:grab;
+      border-radius:10px;
+    }
+
+    .drag-over{
+      background:#e8f4ff;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <section id="left"></section>
+
+    <section id="right">
+      <img src="1.jpg" draggable="true">
+      <img src="2.jpg" draggable="true">
+      <img src="3.jpg" draggable="true">
+      <img src="4.jpg" draggable="true">
+      <img src="5.jpg" draggable="true">
+      <img src="6.jpg" draggable="true">
+      <img src="7.jpg" draggable="true">
+      <img src="8.jpg" draggable="true">
+      <img src="9.jpg" draggable="true">
+    </section>
+
+  </div>
+
+  <script>
+    const left = document.getElementById("left");
+    const right = document.getElementById("right");
+
+    let draggedImage = null;
+
+    function addDragEvents(img) {
+      img.addEventListener("dragstart", () => {
+        draggedImage = img;
+      });
+
+      img.addEventListener("dragend", () => {
+        draggedImage = null;
+      });
+    }
+
+    document.querySelectorAll("img").forEach(addDragEvents);
+
+    [left, right].forEach(section => {
+
+      section.addEventListener("dragover", (e) => {
+        e.preventDefault();
+      });
+
+      section.addEventListener("dragenter", () => {
+        section.classList.add("drag-over");
+      });
+
+      section.addEventListener("dragleave", () => {
+        section.classList.remove("drag-over");
+      });
+
+      section.addEventListener("drop", (e) => {
+        e.preventDefault();
+
+        section.classList.remove("drag-over");
+
+        if (draggedImage) {
+          section.appendChild(draggedImage);
+        }
+      });
+
+    });
+  </script>
+
+</body>
+</html>
